@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Button, Form, Modal, Table, Badge } from "react-bootstrap";
 
@@ -8,6 +8,8 @@ import RolePermissionsCard from "../../components/RolePermissionsCard";
 
 import { apiErrorMessage } from "../../utils/apiSync";
 import { useApp } from "../../data/AppContext";
+import PasswordField from "../../components/PasswordField";
+import { validatePasswordStrength } from "../../utils/passwordPolicy";
 
 import {
 
@@ -19,17 +21,30 @@ import {
 
   PERMISSIONS,
 
+  normalizeRole,
+
 } from "../../utils/permissions";
 
 
 
 export default function UsersByRole({ role }) {
 
-  const { data, addUser, updateUser, toggleUser, deleteUser, can, currentUser } =
+  const { data, addUser, updateUser, toggleUser, deleteUser, can, currentUser, refreshData, isApiMode } =
 
     useApp();
 
-  const users = data.users.filter((u) => u.role === role);
+  useEffect(() => {
+    if (!isApiMode) return;
+    refreshData().catch(() => {});
+  }, [isApiMode, refreshData]);
+
+  const users = useMemo(
+    () =>
+      data.users
+        .filter((u) => normalizeRole(u.role) === role)
+        .sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr")),
+    [data.users, role]
+  );
 
   const permissions = getRolePermissions(role);
 
@@ -54,6 +69,15 @@ export default function UsersByRole({ role }) {
 
     setSaving(true);
     setError("");
+    const passwordError =
+      editId && !form.password.trim()
+        ? null
+        : validatePasswordStrength(form.password, { required: !editId });
+    if (passwordError) {
+      setError(passwordError);
+      setSaving(false);
+      return;
+    }
     try {
 
       if (editId) {
@@ -64,7 +88,7 @@ export default function UsersByRole({ role }) {
           await updateUser(editId, updates);
         }
       } else {
-        await addUser({ ...form, role, password: form.password || "123456" });
+        await addUser({ ...form, role, password: form.password });
       }
 
       setShow(false);
@@ -368,24 +392,20 @@ export default function UsersByRole({ role }) {
 
               </Form.Group>
 
-              <Form.Group className="mb-3">
-                <Form.Label>
-                  {editId ? "Nouveau mot de passe" : "Mot de passe initial"}
-                </Form.Label>
-                <Form.Control
-                  type="password"
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder={editId ? "Laisser vide pour ne pas changer" : "123456"}
-                  minLength={editId ? undefined : 6}
-                  required={!editId}
-                />
-                <Form.Text className="text-muted">
-                  {editId
+              <PasswordField
+                id="user-password"
+                label={editId ? "Nouveau mot de passe" : "Mot de passe initial"}
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                placeholder={editId ? "Laisser vide pour ne pas changer" : "Min. 8 car., lettre + chiffre"}
+                autoComplete="new-password"
+                required={!editId}
+                hint={
+                  editId
                     ? "Seul l'ADM peut réinitialiser le mot de passe d'un autre utilisateur."
-                    : "Le mot de passe sera enregistré de façon sécurisée (hashé)."}
-                </Form.Text>
-              </Form.Group>
+                    : "Minimum 8 caractères avec au moins une lettre et un chiffre."
+                }
+              />
 
             </Modal.Body>
 
