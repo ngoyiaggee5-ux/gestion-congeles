@@ -84,7 +84,7 @@ export default function Navbar({
         <div className="navbar-modern-actions">
           {can(PERMISSIONS.salesCart) && (
             <Link to="/ventes/panier" className="navbar-cta-ghost">
-              <i className="bi bi-cart3" />
+              <i aria-hidden="true" className="bi bi-cart3" />
               <span>Panier</span>
               {cartCount > 0 && <em>{cartCount}</em>}
             </Link>
@@ -117,7 +117,7 @@ export default function Navbar({
             title="Déconnexion"
             aria-label="Déconnexion"
           >
-            <i className="bi bi-box-arrow-right" />
+            <i aria-hidden="true" className="bi bi-box-arrow-right" />
           </button>
         </div>
       </div>

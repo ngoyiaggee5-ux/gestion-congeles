@@ -157,7 +157,7 @@ export default function UsersByRole({ role }) {
 
             >
 
-              <i className="bi bi-person-plus me-2" />
+              <i aria-hidden="true" className="bi bi-person-plus me-2" />
 
               Ajouter
 
@@ -175,7 +175,7 @@ export default function UsersByRole({ role }) {
 
         <h3 className="panel-title">
 
-          <i className="bi bi-key me-2" />
+          <i aria-hidden="true" className="bi bi-key me-2" />
 
           Ce rôle peut…
 
@@ -358,7 +358,7 @@ export default function UsersByRole({ role }) {
             <Modal.Body>
               {error && <div className="alert alert-danger py-2 small">{error}</div>}
 
-              <Form.Group className="mb-3">
+              <Form.Group controlId="usersbyrole-1" className="mb-3">
 
                 <Form.Label>Nom complet</Form.Label>
 
@@ -374,7 +374,7 @@ export default function UsersByRole({ role }) {
 
               </Form.Group>
 
-              <Form.Group className="mb-3">
+              <Form.Group controlId="usersbyrole-2" className="mb-3">
 
                 <Form.Label>Email (identifiant de connexion)</Form.Label>
 

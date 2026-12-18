@@ -35,13 +35,13 @@ export default function ImprimerFacture() {
         subtitle="Aperçu imprimable compact."
         actions={
           <Button className="btn-vf no-print" onClick={() => window.print()}>
-            <i className="bi bi-printer me-1" />
+            <i aria-hidden="true" className="bi bi-printer me-1" />
             Imprimer
           </Button>
         }
       />
       <div className="panel no-print mb-3">
-        <Form.Select
+        <Form.Select aria-label="Choisir une facture"
           style={{ maxWidth: 360 }}
           value={id || ""}
           onChange={(e) => setParams({ id: e.target.value })}
@@ -116,15 +116,13 @@ export default function ImprimerFacture() {
                 size={88}
                 level="M"
                 bgColor="#ffffff"
-                fgColor={
-                  getComputedStyle(document.documentElement)
-                    .getPropertyValue("--vf-green")
-                    .trim() || "#0b6e4f"
-                }
+                fgColor="#000000"
                 className="invoice-qr-code"
               />
             </div>
           </div>
+
+          <p className="invoice-ticket-credit">Conçu par BisoTech</p>
         </div>
       )}
     </>

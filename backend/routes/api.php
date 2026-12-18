@@ -102,6 +102,10 @@ Route::prefix('v1')->group(function () {
             ->middleware('role:'.P::STOCK_VIEW.','.P::STOCK_MANAGE);
         Route::post('/stock-movements', [StockMovementController::class, 'store'])
             ->middleware('role:'.P::STOCK_MANAGE);
+        Route::post('/stock-movements/purge', [StockMovementController::class, 'destroyAll'])
+            ->middleware('role:'.P::STOCK_DELETE);
+        Route::delete('/stock-movements/{movement}', [StockMovementController::class, 'destroy'])
+            ->middleware('role:'.P::STOCK_DELETE);
         Route::get('/stock', [StockMovementController::class, 'available'])
             ->middleware('role:'.P::STOCK_VIEW.','.P::STOCK_MANAGE);
 

@@ -38,7 +38,7 @@ export default function Entrees() {
         <Form onSubmit={submit}>
           <Row className="g-3">
             <Col md={8}>
-              <Form.Group>
+              <Form.Group controlId="entrees-1">
                 <Form.Label>Produit</Form.Label>
                 <Form.Select
                   value={form.product_id}
@@ -67,7 +67,7 @@ export default function Entrees() {
               </Form.Group>
             </Col>
             <Col md={4}>
-              <Form.Group>
+              <Form.Group controlId="entrees-2">
                 <Form.Label>Quantité</Form.Label>
                 <Form.Control
                   type="number"
@@ -81,7 +81,7 @@ export default function Entrees() {
               </Form.Group>
             </Col>
             <Col md={4}>
-              <Form.Group>
+              <Form.Group controlId="entrees-3">
                 <Form.Label>Coût unitaire (CDF)</Form.Label>
                 <Form.Control
                   type="number"
@@ -98,7 +98,7 @@ export default function Entrees() {
               </Form.Group>
             </Col>
             <Col md={8}>
-              <Form.Group>
+              <Form.Group controlId="entrees-4">
                 <Form.Label>Référence</Form.Label>
                 <Form.Control
                   value={form.reference}
@@ -110,7 +110,7 @@ export default function Entrees() {
               </Form.Group>
             </Col>
             <Col xs={12}>
-              <Form.Group>
+              <Form.Group controlId="entrees-5">
                 <Form.Label>Note</Form.Label>
                 <Form.Control
                   value={form.note}

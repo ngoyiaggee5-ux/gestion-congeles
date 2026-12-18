@@ -18,7 +18,7 @@ export function useStockAlertListener() {
 
   const StockAlertBanner = alert ? (
     <Alert variant="warning" className="stock-alert-banner stock-alert-blink mb-0">
-      <i className="bi bi-exclamation-triangle-fill me-2" />
+      <i aria-hidden="true" className="bi bi-exclamation-triangle-fill me-2" />
       Stock faible : <strong>{alert.product.name}</strong> — il restera{" "}
       <strong>{Math.max(alert.remainingStock, 0)}</strong> {alert.product.unit} après cette vente.
     </Alert>

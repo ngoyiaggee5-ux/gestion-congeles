@@ -66,6 +66,7 @@ export default function AppLayout() {
         onClose={() => setOpen(false)}
         onToggleCollapse={toggleCollapsed}
       />
+      <a href="#contenu" className="skip-link no-print">Aller au contenu</a>
       <div
         className={`main-area navbar-autohide${navVisible ? " navbar-visible" : ""}`}
       >
@@ -81,7 +82,7 @@ export default function AppLayout() {
           sidebarCollapsed={collapsed}
           onMouseEnter={() => setNavVisible(true)}
         />
-        <main className="page-content page-content-with-mobile-nav">
+        <main id="contenu" tabIndex={-1} className="page-content page-content-with-mobile-nav">
           <Outlet />
         </main>
         <MobileBottomNav />

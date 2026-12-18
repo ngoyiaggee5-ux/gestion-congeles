@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./index.css";
+import "./redesign.css";
 import App from "./App.jsx";
 import { getData } from "./data/store.js";
 import { applyAppearance } from "./utils/settings.js";

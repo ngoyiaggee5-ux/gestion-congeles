@@ -90,7 +90,7 @@ export default function RapportBenefices() {
 
         {missingCost && (
           <div className="alert alert-warning report-estimate-banner no-print mb-3">
-            <i className="bi bi-exclamation-triangle me-2" />
+            <i aria-hidden="true" className="bi bi-exclamation-triangle me-2" />
             Certains produits n&apos;ont pas encore de coût d&apos;achat : saisissez-le
             dans Prix / Entrées de stock pour des marges exactes.
           </div>

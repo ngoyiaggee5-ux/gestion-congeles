@@ -143,7 +143,7 @@ export default function UsersAll() {
                 setShow(true);
               }}
             >
-              <i className="bi bi-person-plus me-2" />
+              <i aria-hidden="true" className="bi bi-person-plus me-2" />
               Ajouter
             </Button>
           ) : null
@@ -167,7 +167,7 @@ export default function UsersAll() {
                   .finally(() => setLoading(false));
               }}
             >
-              <i className="bi bi-arrow-clockwise me-1" />
+              <i aria-hidden="true" className="bi bi-arrow-clockwise me-1" />
               {loading ? "Actualisation…" : "Actualiser"}
             </Button>
           )}
@@ -263,7 +263,7 @@ export default function UsersAll() {
             <Modal.Body>
               {error && <div className="alert alert-danger py-2 small">{error}</div>}
 
-              <Form.Group className="mb-3">
+              <Form.Group controlId="usersall-1" className="mb-3">
                 <Form.Label>Nom complet</Form.Label>
                 <Form.Control
                   value={form.name}
@@ -272,7 +272,7 @@ export default function UsersAll() {
                 />
               </Form.Group>
 
-              <Form.Group className="mb-3">
+              <Form.Group controlId="usersall-2" className="mb-3">
                 <Form.Label>Email (identifiant de connexion)</Form.Label>
                 <Form.Control
                   type="email"
@@ -282,7 +282,7 @@ export default function UsersAll() {
                 />
               </Form.Group>
 
-              <Form.Group className="mb-3">
+              <Form.Group controlId="usersall-3" className="mb-3">
                 <Form.Label>Rôle</Form.Label>
                 <Form.Select
                   value={form.role}

@@ -24,17 +24,13 @@ export default function APropos() {
             <p className="about-version text-muted small mb-2">
               Ventes · Stock · Facturation · Rapports
             </p>
-            <p className="about-credit mb-0">
-              <i className="bi bi-code-slash me-2" />
-              Développé par <strong>Biso.corp</strong>
-            </p>
           </div>
         </Col>
 
         <Col lg={7}>
           <div className="panel about-section">
             <h3 className="panel-title">
-              <i className="bi bi-info-circle me-2" />
+              <i aria-hidden="true" className="bi bi-info-circle me-2" />
               À propos
             </h3>
             <p className="about-text mb-0">
@@ -48,7 +44,7 @@ export default function APropos() {
         <Col xs={12}>
           <div className="panel about-section">
             <h3 className="panel-title">
-              <i className="bi bi-file-text me-2" />
+              <i aria-hidden="true" className="bi bi-file-text me-2" />
               Conditions d’utilisation
             </h3>
             <p className="about-text mb-0">
@@ -58,6 +54,23 @@ export default function APropos() {
               des conditions appropriées après l’achat.
             </p>
           </div>
+        </Col>
+
+        <Col xs={12}>
+          <footer className="about-footer">
+            <div className="about-footer-text">
+              <span className="about-footer-label">Conçu et développé par</span>
+              <strong className="about-footer-name">BisoTech</strong>
+              <span className="about-footer-tag">Innovation Connected</span>
+            </div>
+            <img
+              src="/bisotech-logo.png"
+              alt="BisoTech — Innovation Connected"
+              className="about-footer-logo"
+              width="150"
+              height="128"
+            />
+          </footer>
         </Col>
       </Row>
     </>

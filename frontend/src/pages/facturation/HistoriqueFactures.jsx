@@ -91,7 +91,7 @@ export default function HistoriqueFactures() {
         actions={
           canDelete && invoiceCount > 0 ? (
             <Button variant="outline-danger" disabled={purging} onClick={handleDeleteAll}>
-              <i className="bi bi-trash3 me-2" />
+              <i aria-hidden="true" className="bi bi-trash3 me-2" />
               {purging ? "Suppression…" : "Supprimer tout l'historique"}
             </Button>
           ) : null

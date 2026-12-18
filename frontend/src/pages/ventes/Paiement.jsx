@@ -160,7 +160,7 @@ export default function Paiement() {
             <Form onSubmit={pay}>
               <Row className="g-3">
                 <Col md={6}>
-                  <Form.Group>
+                  <Form.Group controlId="paiement-1">
                     <Form.Label>Type de vente</Form.Label>
                     <Form.Select
                       value={type}
@@ -176,7 +176,7 @@ export default function Paiement() {
                   </Form.Group>
                 </Col>
                 <Col md={6}>
-                  <Form.Group>
+                  <Form.Group controlId="paiement-2">
                     <Form.Label>Client enregistré (optionnel)</Form.Label>
                     <Form.Select
                       value={clientId}
@@ -207,7 +207,7 @@ export default function Paiement() {
                   />
                 </Col>
                 <Col md={6}>
-                  <Form.Group>
+                  <Form.Group controlId="paiement-3">
                     <Form.Label>Mode de paiement</Form.Label>
                     <Form.Select
                       value={method}
@@ -272,12 +272,12 @@ export default function Paiement() {
               {items.length > 0 && (
                 <div className="payment-cash-section mt-4">
                   <h6 className="mb-3">
-                    <i className="bi bi-cash-coin me-2" />
+                    <i aria-hidden="true" className="bi bi-cash-coin me-2" />
                     Encaissement
                   </h6>
                   <Row className="g-3">
                     <Col sm={6}>
-                      <Form.Group>
+                      <Form.Group controlId="paiement-4">
                         <Form.Label>Devise reçue</Form.Label>
                         <Form.Select
                           value={payCurrency}
@@ -292,7 +292,7 @@ export default function Paiement() {
                       </Form.Group>
                     </Col>
                     <Col sm={6}>
-                      <Form.Group>
+                      <Form.Group controlId="paiement-5">
                         <Form.Label>
                           Montant reçu ({payCurrency})
                         </Form.Label>
@@ -338,7 +338,7 @@ export default function Paiement() {
                 className="btn-vf btn-modern mt-4"
                 disabled={!items.length || paying}
               >
-                <i className="bi bi-credit-card-2-front me-2" />
+                <i aria-hidden="true" className="bi bi-credit-card-2-front me-2" />
                 {paying ? "Validation…" : "Confirmer le paiement"}
               </Button>
             </Form>

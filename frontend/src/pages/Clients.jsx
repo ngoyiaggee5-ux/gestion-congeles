@@ -102,7 +102,7 @@ export default function Clients() {
                     disabled={!canDelete}
                     title={canDelete ? "Supprimer" : "Réservé à l'administrateur"}
                   >
-                    Suppr.
+                    Supprimer
                   </Button>
                 </td>
               </tr>
@@ -120,7 +120,7 @@ export default function Clients() {
             {error && <div className="alert alert-danger py-2 small">{error}</div>}
             <Row className="g-3">
               <Col xs={12}>
-                <Form.Group>
+                <Form.Group controlId="clients-1">
                   <Form.Label>Nom</Form.Label>
                   <Form.Control
                     value={form.name}
@@ -130,7 +130,7 @@ export default function Clients() {
                 </Form.Group>
               </Col>
               <Col md={6}>
-                <Form.Group>
+                <Form.Group controlId="clients-2">
                   <Form.Label>Téléphone</Form.Label>
                   <Form.Control
                     value={form.phone}
@@ -139,7 +139,7 @@ export default function Clients() {
                 </Form.Group>
               </Col>
               <Col md={6}>
-                <Form.Group>
+                <Form.Group controlId="clients-3">
                   <Form.Label>Email</Form.Label>
                   <Form.Control
                     type="email"
@@ -149,7 +149,7 @@ export default function Clients() {
                 </Form.Group>
               </Col>
               <Col md={6}>
-                <Form.Group>
+                <Form.Group controlId="clients-4">
                   <Form.Label>Type</Form.Label>
                   <Form.Select
                     value={form.type}
@@ -161,7 +161,7 @@ export default function Clients() {
                 </Form.Group>
               </Col>
               <Col xs={12}>
-                <Form.Group>
+                <Form.Group controlId="clients-5">
                   <Form.Label>Adresse</Form.Label>
                   <Form.Control
                     value={form.address}

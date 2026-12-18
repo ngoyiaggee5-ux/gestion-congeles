@@ -30,7 +30,7 @@ export function ToastProvider({ children }) {
             className={`toast-item toast-item-${item.variant}`}
             role="status"
           >
-            <i
+            <i aria-hidden="true"
               className={`bi ${
                 item.variant === "danger"
                   ? "bi-exclamation-octagon-fill"
@@ -46,7 +46,7 @@ export function ToastProvider({ children }) {
               onClick={() => dismiss(item.id)}
               aria-label="Fermer"
             >
-              <i className="bi bi-x" />
+              <i aria-hidden="true" className="bi bi-x" />
             </button>
           </div>
         ))}

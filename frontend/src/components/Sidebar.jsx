@@ -145,7 +145,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggleCollapse }) 
                 style={{ marginBottom: "0.4rem" }}
               >
                 <span>
-                  <i className="bi bi-speedometer2" />
+                  <i aria-hidden="true" className="bi bi-speedometer2" />
                   Tableau de bord
                 </span>
               </NavLink>
@@ -162,7 +162,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggleCollapse }) 
                       onClick={onClose}
                     >
                       <span>
-                        <i className={`bi ${section.icon}`} />
+                        <i aria-hidden="true" className={`bi ${section.icon}`} />
                         {section.label}
                       </span>
                     </NavLink>
@@ -175,7 +175,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggleCollapse }) 
                   >
                     <Accordion.Header className="nav-acc-header">
                       <span>
-                        <i className={`bi ${section.icon} me-2`} />
+                        <i aria-hidden="true" className={`bi ${section.icon} me-2`} />
                         {section.label}
                       </span>
                     </Accordion.Header>
@@ -207,7 +207,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggleCollapse }) 
                 onClick={onClose}
                 title="Tableau de bord"
               >
-                <i className="bi bi-speedometer2" />
+                <i aria-hidden="true" className="bi bi-speedometer2" />
               </NavLink>
             )}
             {visibleSections.map((section) => {
@@ -222,7 +222,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggleCollapse }) 
                   onClick={onClose}
                   title={section.label}
                 >
-                  <i className={`bi ${section.icon}`} />
+                  <i aria-hidden="true" className={`bi ${section.icon}`} />
                 </NavLink>
               );
             })}
