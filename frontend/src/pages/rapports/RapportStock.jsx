@@ -131,7 +131,7 @@ export default function RapportStock() {
           <h3 className="panel-title">Répartition par catégorie</h3>
           {pie.length === 0 ? (
             <div className="empty-state-modern chart-empty">
-              <i className="bi bi-pie-chart" />
+              <i aria-hidden="true" className="bi bi-pie-chart" />
               <h3>Aucune donnée à afficher</h3>
               <p>
                 {data.categories.length === 0

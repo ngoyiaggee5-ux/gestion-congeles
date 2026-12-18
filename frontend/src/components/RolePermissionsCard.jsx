@@ -7,7 +7,7 @@ export default function RolePermissionsCard({ role, permissions, description }) 
       <ul className="role-permissions-list">
         {permissions.map((perm) => (
           <li key={perm}>
-            <i className="bi bi-check-circle-fill text-success me-2" />
+            <i aria-hidden="true" className="bi bi-check-circle-fill text-success me-2" />
             {PERMISSION_LABELS[perm] || perm}
           </li>
         ))}

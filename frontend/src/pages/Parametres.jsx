@@ -60,7 +60,7 @@ export default function Parametres() {
         subtitle="Personnalisez l’apparence et la devise."
         actions={
           <Button className="btn-vf btn-modern" onClick={save}>
-            <i className="bi bi-check2-circle me-2" />
+            <i aria-hidden="true" className="bi bi-check2-circle me-2" />
             Enregistrer
           </Button>
         }
@@ -73,19 +73,19 @@ export default function Parametres() {
           <Nav variant="tabs" className="mb-4 settings-tabs">
             <Nav.Item>
               <Nav.Link eventKey="theme">
-                <i className="bi bi-palette2 me-1" />
+                <i aria-hidden="true" className="bi bi-palette2 me-1" />
                 Thème
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
               <Nav.Link eventKey="police">
-                <i className="bi bi-fonts me-1" />
+                <i aria-hidden="true" className="bi bi-fonts me-1" />
                 Police
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
               <Nav.Link eventKey="devise">
-                <i className="bi bi-currency-exchange me-1" />
+                <i aria-hidden="true" className="bi bi-currency-exchange me-1" />
                 Devise
               </Nav.Link>
             </Nav.Item>
@@ -111,7 +111,7 @@ export default function Parametres() {
                       className={`theme-choice ${draft.theme === theme.id ? "active" : ""}`}
                       onClick={() => selectTheme(theme.id)}
                     >
-                      <i className={`bi ${theme.icon} me-2`} />
+                      <i aria-hidden="true" className={`bi ${theme.icon} me-2`} />
                       {theme.label}
                     </button>
                   </Col>
@@ -154,14 +154,14 @@ export default function Parametres() {
             <Tab.Pane eventKey="police">
               <Row className="g-3">
                 <Col md={6}>
-                  <Form.Group>
+                  <Form.Group controlId="parametres-1">
                     <Form.Label>Police de l’interface</Form.Label>
                     <Form.Select
                       value={draft.font}
                       onChange={(e) => selectFont(e.target.value)}
                     >
-                      <option value="dm-sans">DM Sans (moderne)</option>
-                      <option value="outfit">Outfit (compacte)</option>
+                      <option value="dm-sans">Moderne (Sora + Hanken Grotesk)</option>
+                      <option value="outfit">Sora (géométrique)</option>
                       <option value="system">Système (neutre)</option>
                       <option value="serif">Serif (classique)</option>
                     </Form.Select>
@@ -180,7 +180,7 @@ export default function Parametres() {
             <Tab.Pane eventKey="devise">
               <Row className="g-3">
                 <Col md={4}>
-                  <Form.Group>
+                  <Form.Group controlId="parametres-2">
                     <Form.Label>Devise d’affichage</Form.Label>
                     <Form.Select
                       value={draft.currency}
@@ -192,7 +192,7 @@ export default function Parametres() {
                   </Form.Group>
                 </Col>
                 <Col md={4}>
-                  <Form.Group>
+                  <Form.Group controlId="parametres-3">
                     <Form.Label>Taux de change (1 USD = … CDF)</Form.Label>
                     <Form.Control
                       type="number"

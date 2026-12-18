@@ -6,7 +6,6 @@ import VfButton from "../../components/VfButton";
 import { useApp } from "../../data/AppContext";
 import { PERMISSIONS } from "../../utils/permissions";
 import {
-  cartLineTotal,
   formatCartQuantity,
   quantityFromAmount,
   isWeightUnit,
@@ -221,7 +220,7 @@ export default function Panier() {
 
         {!data.cart.length ? (
           <div className="empty-state-modern">
-            <i className="bi bi-basket" />
+            <i aria-hidden="true" className="bi bi-basket" />
             <h3>Panier vide</h3>
             <p>Ajoutez des produits depuis la caisse détail ou le mode gros.</p>
             <VfButton as={Link} to="/ventes/detail" icon="bi-cart-plus">
@@ -257,7 +256,7 @@ export default function Panier() {
                   </div>
 
                   <div className="cart-line-controls">
-                    <Form.Group>
+                    <Form.Group controlId="panier-1">
                       <Form.Label>Quantité</Form.Label>
                       <Form.Control
                         type="number"
@@ -279,7 +278,7 @@ export default function Panier() {
                     </Form.Group>
 
                     {isDetail && (
-                      <Form.Group>
+                      <Form.Group controlId="panier-2">
                         <Form.Label>Montant (CDF)</Form.Label>
                         <Form.Control
                           type="number"

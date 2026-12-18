@@ -41,7 +41,7 @@ export default function GenererFacture() {
       <div className="panel mb-3" style={{ maxWidth: 640 }}>
         {msg && <Alert variant="success">{msg}</Alert>}
         <Form onSubmit={generate}>
-          <Form.Group className="mb-3">
+          <Form.Group controlId="genererfacture-1" className="mb-3">
             <Form.Label>Vente sans facture</Form.Label>
             <Form.Select
               value={saleId}

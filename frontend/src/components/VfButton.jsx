@@ -21,7 +21,7 @@ export default function VfButton({
 
   return (
     <Button className={classes} {...props}>
-      {icon && <i className={`bi ${icon} ${children ? "me-2" : ""}`} />}
+      {icon && <i aria-hidden="true" className={`bi ${icon} ${children ? "me-2" : ""}`} />}
       {children}
     </Button>
   );

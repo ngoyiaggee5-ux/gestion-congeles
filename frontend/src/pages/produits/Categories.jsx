@@ -45,7 +45,7 @@ export default function Categories() {
             </h3>
             <Form onSubmit={submit}>
               {error && <div className="alert alert-danger py-2 small">{error}</div>}
-              <Form.Group className="mb-3">
+              <Form.Group controlId="categories-1" className="mb-3">
                 <Form.Label>Nom</Form.Label>
                 <Form.Control
                   value={form.name}
@@ -53,7 +53,7 @@ export default function Categories() {
                   required
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
+              <Form.Group controlId="categories-2" className="mb-3">
                 <Form.Label>Description</Form.Label>
                 <Form.Control
                   as="textarea"

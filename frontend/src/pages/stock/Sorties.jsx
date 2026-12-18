@@ -42,7 +42,7 @@ export default function Sorties() {
         <Form onSubmit={submit}>
           <Row className="g-3">
             <Col md={8}>
-              <Form.Group>
+              <Form.Group controlId="sorties-1">
                 <Form.Label>Produit</Form.Label>
                 <Form.Select
                   value={form.product_id}
@@ -61,7 +61,7 @@ export default function Sorties() {
               </Form.Group>
             </Col>
             <Col md={4}>
-              <Form.Group>
+              <Form.Group controlId="sorties-2">
                 <Form.Label>Quantité</Form.Label>
                 <Form.Control
                   type="number"
@@ -75,7 +75,7 @@ export default function Sorties() {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
+              <Form.Group controlId="sorties-3">
                 <Form.Label>Référence</Form.Label>
                 <Form.Control
                   value={form.reference}
@@ -86,7 +86,7 @@ export default function Sorties() {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
+              <Form.Group controlId="sorties-4">
                 <Form.Label>Motif</Form.Label>
                 <Form.Control
                   value={form.note}

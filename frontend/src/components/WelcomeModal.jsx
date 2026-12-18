@@ -33,7 +33,7 @@ export default function WelcomeModal() {
       <Modal.Header closeButton className="border-0 pb-0">
         <Modal.Title className="d-flex align-items-center gap-2">
           <span className="welcome-modal-icon" aria-hidden="true">
-            <i className="bi bi-hand-index-thumb" />
+            <i aria-hidden="true" className="bi bi-hand-index-thumb" />
           </span>
           Bienvenue
         </Modal.Title>

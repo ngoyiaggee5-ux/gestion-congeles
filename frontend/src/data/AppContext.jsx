@@ -47,7 +47,7 @@ import {
   logLocalActivity,
 } from "../utils/activityLog";
 import { dispatchStockAlert } from "../utils/stockAlert";
-import { mapAppState, loadCartFromStorage, saveCartToStorage } from "../utils/mapAppState";
+import { loadCartFromStorage, saveCartToStorage } from "../utils/mapAppState";
 import { useLiveSync } from "../hooks/useLiveSync";
 
 const AppContext = createContext(null);
@@ -221,7 +221,7 @@ export function AppProvider({ children }) {
       login: async (email, password) => {
         if (isApiMode) {
           const apiUnreachable =
-            "API inaccessible. En local : lancez backend/demarrer-api.bat puis npm run dev dans frontend/.";
+            "Vérifiez votre connexion internet.";
           const formatApiError = (error, fallback) => {
             const status = error.response?.status;
             if (status === 429) {
@@ -441,7 +441,6 @@ export function AppProvider({ children }) {
           const id = d.nextIds.products++;
           d.products.push({
             id,
-            stock: Number(payload.stock) || 0,
             min_stock: Number(payload.min_stock) || 0,
             price_retail: Number(payload.price_retail) || 0,
             price_wholesale: Number(payload.price_wholesale) || 0,
@@ -1026,6 +1025,34 @@ export function AppProvider({ children }) {
           return d;
         });
         return { message: "Historique vidé.", deleted: 0 };
+      },
+      deleteStockMovement: async (id) => {
+        if (isApiMode) {
+          try {
+            await apiClient.delete(`/stock-movements/${id}`);
+          } catch (error) {
+            if (error.response?.status !== 404) throw error;
+          }
+          await syncFromApi();
+          return;
+        }
+        mutate((d) => {
+          d.stockMovements = d.stockMovements.filter((m) => m.id !== id);
+          return d;
+        });
+      },
+      deleteAllStockMovements: async () => {
+        if (isApiMode) {
+          const { data: result } = await apiClient.post("/stock-movements/purge");
+          await syncFromApi();
+          return result;
+        }
+        const count = data.stockMovements.length;
+        mutate((d) => {
+          d.stockMovements = [];
+          return d;
+        });
+        return { message: `${count} mouvement(s) supprimé(s).`, deleted: count };
       },
       deleteSale: async (id) => {
         if (isApiMode) {

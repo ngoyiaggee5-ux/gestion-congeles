@@ -12,9 +12,9 @@ export const PALETTE_OPTIONS = ["forest", "ocean", "sunset", "slate", "berry"];
 
 export const PALETTE_META = {
   forest: {
-    label: "Forêt",
-    description: "Vert froid — identité MBALA KWA",
-    swatches: ["#0b6e4f", "#1a9bb8", "#e8f7f1"],
+    label: "Glacier",
+    description: "Bleu nuit et cobalt — identité MBALA KWA",
+    swatches: ["#1f5bff", "#071847", "#e6eeff"],
   },
   ocean: {
     label: "Océan",
@@ -40,12 +40,12 @@ export const PALETTE_META = {
 
 export const FONT_STACKS = {
   "dm-sans": {
-    body: '"DM Sans", system-ui, sans-serif',
-    display: '"Outfit", system-ui, sans-serif',
+    body: '"Hanken Grotesk", system-ui, sans-serif',
+    display: '"Sora", "Hanken Grotesk", system-ui, sans-serif',
   },
   outfit: {
-    body: '"Outfit", system-ui, sans-serif',
-    display: '"Outfit", system-ui, sans-serif',
+    body: '"Sora", system-ui, sans-serif',
+    display: '"Sora", system-ui, sans-serif',
   },
   system: {
     body: 'system-ui, -apple-system, "Segoe UI", sans-serif',

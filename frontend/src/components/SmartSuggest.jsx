@@ -61,9 +61,10 @@ export default function SmartSuggest({
     <div className="smart-suggest" ref={wrapRef}>
       {label && <label className="form-label">{label}</label>}
       <div className="smart-suggest-input-wrap">
-        <i className="bi bi-search smart-suggest-icon" />
+        <i aria-hidden="true" className="bi bi-search smart-suggest-icon" />
         <input
           className="form-control smart-suggest-input"
+          aria-label={label || placeholder}
           value={value}
           placeholder={placeholder}
           required={required}

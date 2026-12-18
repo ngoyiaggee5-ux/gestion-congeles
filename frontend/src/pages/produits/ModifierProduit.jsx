@@ -106,7 +106,7 @@ export default function ModifierProduit() {
         <Form onSubmit={save}>
           <Modal.Header closeButton>
             <Modal.Title>
-              <i className="bi bi-pencil-square me-2" />
+              <i aria-hidden="true" className="bi bi-pencil-square me-2" />
               Modifier — {editing?.name}
             </Modal.Title>
           </Modal.Header>
@@ -115,13 +115,13 @@ export default function ModifierProduit() {
               <>
                 {editing.stock <= 0 && (
                   <div className="modal-stock-alert modal-stock-alert-danger">
-                    <i className="bi bi-x-octagon-fill" />
+                    <i aria-hidden="true" className="bi bi-x-octagon-fill" />
                     Rupture de stock — réapprovisionnement urgent
                   </div>
                 )}
                 {editing.stock > 0 && Number(editing.stock) <= Number(editing.min_stock) && (
                   <div className="modal-stock-alert modal-stock-alert-warning">
-                    <i className="bi bi-exclamation-triangle-fill" />
+                    <i aria-hidden="true" className="bi bi-exclamation-triangle-fill" />
                     Stock faible ({editing.stock} {editing.unit}) — seuil : {editing.min_stock}
                   </div>
                 )}
@@ -130,7 +130,7 @@ export default function ModifierProduit() {
                   <h6 className="modal-form-section-title">Informations générales</h6>
                   <Row className="g-3">
                     <Col md={8}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-1">
                         <Form.Label>Nom du produit</Form.Label>
                         <Form.Control
                           value={editing.name}
@@ -142,7 +142,7 @@ export default function ModifierProduit() {
                       </Form.Group>
                     </Col>
                     <Col md={4}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-2">
                         <Form.Label>SKU / Code</Form.Label>
                         <Form.Control
                           value={editing.sku}
@@ -154,7 +154,7 @@ export default function ModifierProduit() {
                       </Form.Group>
                     </Col>
                     <Col md={6}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-3">
                         <Form.Label>Catégorie</Form.Label>
                         <Form.Select
                           value={editing.category_id}
@@ -174,7 +174,7 @@ export default function ModifierProduit() {
                       </Form.Group>
                     </Col>
                     <Col md={6}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-4">
                         <Form.Label>Unité de mesure</Form.Label>
                         <Form.Control
                           value={editing.unit}
@@ -192,7 +192,7 @@ export default function ModifierProduit() {
                   <h6 className="modal-form-section-title">Prix & stock</h6>
                   <Row className="g-3">
                     <Col xs={6} md={2}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-5">
                         <Form.Label>Prix détail (CDF)</Form.Label>
                         <Form.Control
                           type="number"
@@ -208,7 +208,7 @@ export default function ModifierProduit() {
                       </Form.Group>
                     </Col>
                     <Col xs={6} md={2}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-6">
                         <Form.Label>Prix gros (CDF)</Form.Label>
                         <Form.Control
                           type="number"
@@ -224,7 +224,7 @@ export default function ModifierProduit() {
                       </Form.Group>
                     </Col>
                     <Col xs={12} md={3}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-7">
                         <Form.Label>Coût d&apos;achat (CDF)</Form.Label>
                         <Form.Control
                           type="number"
@@ -240,7 +240,7 @@ export default function ModifierProduit() {
                       </Form.Group>
                     </Col>
                     <Col xs={6} md={3}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-8">
                         <Form.Label>Stock actuel</Form.Label>
                         <Form.Control
                           type="number"
@@ -260,7 +260,7 @@ export default function ModifierProduit() {
                       </Form.Group>
                     </Col>
                     <Col xs={6} md={2}>
-                      <Form.Group>
+                      <Form.Group controlId="modifierproduit-9">
                         <Form.Label>Seuil d&apos;alerte</Form.Label>
                         <Form.Control
                           type="number"
@@ -301,7 +301,7 @@ export default function ModifierProduit() {
               Annuler
             </Button>
             <Button type="submit" className="btn-vf btn-modern">
-              <i className="bi bi-check2-circle me-2" />
+              <i aria-hidden="true" className="bi bi-check2-circle me-2" />
               Enregistrer
             </Button>
           </Modal.Footer>

@@ -113,7 +113,7 @@ export default function Dashboard() {
       <div className="dashboard-kpi-grid">
         <section className="bento-tile bento-stat bento-kpi">
           <div className="bento-kpi-icon bento-kpi-icon-teal" aria-hidden="true">
-            <i className="bi bi-graph-up-arrow" />
+            <i aria-hidden="true" className="bi bi-graph-up-arrow" />
           </div>
           <div className="bento-kpi-body">
             <div className="stat-label">Ventes du jour</div>
@@ -133,7 +133,7 @@ export default function Dashboard() {
 
         <section className="bento-tile bento-stat bento-kpi">
           <div className="bento-kpi-icon bento-kpi-icon-purple" aria-hidden="true">
-            <i className="bi bi-cash-stack" />
+            <i aria-hidden="true" className="bi bi-cash-stack" />
           </div>
           <div className="bento-kpi-body">
             <div className="stat-label">CA cumulé</div>
@@ -148,7 +148,7 @@ export default function Dashboard() {
 
         <section className="bento-tile bento-stat bento-stat-amber bento-kpi">
           <div className="bento-kpi-icon bento-kpi-icon-amber" aria-hidden="true">
-            <i className="bi bi-exclamation-triangle" />
+            <i aria-hidden="true" className="bi bi-exclamation-triangle" />
           </div>
           <div className="bento-kpi-body">
             <div className="stat-label">Alertes stock</div>
@@ -161,7 +161,7 @@ export default function Dashboard() {
 
         <section className="bento-tile bento-stat bento-kpi">
           <div className="bento-kpi-icon bento-kpi-icon-teal" aria-hidden="true">
-            <i className="bi bi-boxes" />
+            <i aria-hidden="true" className="bi bi-boxes" />
           </div>
           <div className="bento-kpi-body">
             <div className="stat-label">Stock (unités)</div>
@@ -178,7 +178,7 @@ export default function Dashboard() {
             <div className="bento-action-row">
               {quickActions.map((action) => (
                 <Link key={action.to} to={action.to} className="bento-action">
-                  <i className={`bi ${action.icon}`} />
+                  <i aria-hidden="true" className={`bi ${action.icon}`} />
                   <span>{action.label}</span>
                   {action.badge > 0 && (
                     <em className="bento-action-badge">{action.badge}</em>
@@ -193,7 +193,7 @@ export default function Dashboard() {
           <h3 className="panel-title">Évolution des ventes</h3>
           {salesByDay.length === 0 ? (
             <div className="empty-state-modern chart-empty">
-              <i className="bi bi-graph-up" />
+              <i aria-hidden="true" className="bi bi-graph-up" />
               <h3>Pas encore de ventes</h3>
               <p>Les encaissements du jour apparaîtront ici.</p>
             </div>
@@ -239,7 +239,7 @@ export default function Dashboard() {
           <h3 className="panel-title">Stock par catégorie</h3>
           {stockByCategory.length === 0 ? (
             <div className="empty-state-modern chart-empty">
-              <i className="bi bi-bar-chart" />
+              <i aria-hidden="true" className="bi bi-bar-chart" />
               <h3>Aucun stock</h3>
               <p>Ajoutez des produits pour alimenter ce graphique.</p>
             </div>
@@ -276,7 +276,7 @@ export default function Dashboard() {
           </div>
           {todaySales.length === 0 ? (
             <div className="empty-state-modern">
-              <i className="bi bi-receipt" />
+              <i aria-hidden="true" className="bi bi-receipt" />
               <h3>Aucune vente aujourd’hui</h3>
               <p>Ouvrez la caisse pour enregistrer le premier ticket.</p>
             </div>
@@ -315,7 +315,7 @@ export default function Dashboard() {
           <h3 className="panel-title">Alertes stock froid</h3>
           {lowStock.length === 0 ? (
             <div className="empty-state-modern">
-              <i className="bi bi-check-circle" />
+              <i aria-hidden="true" className="bi bi-check-circle" />
               <h3>Stock sous contrôle</h3>
               <p>Aucune rupture ni seuil bas pour le moment.</p>
             </div>
@@ -374,7 +374,7 @@ export default function Dashboard() {
               </h3>
             </div>
             <Link to="/stock/entrees" className="bento-cta-btn">
-              Entrées de stock <i className="bi bi-arrow-right" />
+              Entrées de stock <i aria-hidden="true" className="bi bi-arrow-right" />
             </Link>
           </section>
         )}

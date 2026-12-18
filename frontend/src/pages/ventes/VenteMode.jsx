@@ -225,7 +225,7 @@ export default function VenteMode({ mode }) {
             >
               <div className="product-tile-top">
                 <div className="product-tile-icon">
-                  <i className={`bi ${getCategoryIcon(categoryName)}`} />
+                  <i aria-hidden="true" className={`bi ${getCategoryIcon(categoryName)}`} />
                 </div>
                 <Badge
                   bg={status === "out" ? "danger" : status === "low" ? "warning" : "success"}
@@ -247,7 +247,7 @@ export default function VenteMode({ mode }) {
 
               {status !== "ok" && (
                 <div className="product-stock-warning">
-                  <i className="bi bi-exclamation-triangle-fill me-1" />
+                  <i aria-hidden="true" className="bi bi-exclamation-triangle-fill me-1" />
                   {status === "out" ? "Rupture de stock" : "Stock sous le seuil minimum"}
                 </div>
               )}
@@ -345,7 +345,7 @@ export default function VenteMode({ mode }) {
 
       {!visibleProducts.length && (
         <div className="empty-state-modern">
-          <i className="bi bi-search" />
+          <i aria-hidden="true" className="bi bi-search" />
           <h3>Aucun produit trouvé</h3>
           <p>Essayez un autre mot-clé ou vérifiez le stock disponible.</p>
         </div>

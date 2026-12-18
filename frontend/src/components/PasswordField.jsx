@@ -66,7 +66,7 @@ export default function PasswordField({
           aria-pressed={showPassword}
           title={showPassword ? "Masquer" : "Afficher"}
         >
-          <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`} />
+          <i aria-hidden="true" className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`} />
         </button>
       </InputGroup>
       {underline && <span className="login-field-line" aria-hidden="true" />}

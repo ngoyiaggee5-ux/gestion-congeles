@@ -9,7 +9,7 @@ export default function ReportAdvice({ items = [] }) {
   return (
     <div className="panel mb-3 report-advice-panel">
       <h3 className="panel-title">
-        <i className="bi bi-lightbulb me-2" />
+        <i aria-hidden="true" className="bi bi-lightbulb me-2" />
         Conseils &amp; analyse
       </h3>
       <ul className="report-advice-list">
@@ -19,7 +19,7 @@ export default function ReportAdvice({ items = [] }) {
             className={`report-advice-item report-advice-${item.level || "info"}`}
           >
             <div className="report-advice-icon">
-              <i
+              <i aria-hidden="true"
                 className={`bi ${ADVICE_LEVEL_ICONS[item.level] || ADVICE_LEVEL_ICONS.info}`}
               />
             </div>

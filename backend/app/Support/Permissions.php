@@ -14,6 +14,8 @@ class Permissions
 
     public const STOCK_MANAGE = 'stock.manage';
 
+    public const STOCK_DELETE = 'stock.delete';
+
     public const STOCK_VIEW = 'stock.view';
 
     public const SALES_DETAIL = 'sales.detail';
@@ -60,6 +62,7 @@ class Permissions
         self::PRODUCTS_VIEW,
         self::PRODUCTS_DELETE,
         self::STOCK_MANAGE,
+        self::STOCK_DELETE,
         self::STOCK_VIEW,
         self::SALES_DETAIL,
         self::SALES_GROS,
@@ -89,6 +92,7 @@ class Permissions
         self::PRODUCTS_VIEW,
         self::PRODUCTS_DELETE,
         self::STOCK_MANAGE,
+        self::STOCK_DELETE,
         self::STOCK_VIEW,
         self::BILLING_GENERATE,
         self::BILLING_PRINT,

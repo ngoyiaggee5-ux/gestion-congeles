@@ -25,6 +25,11 @@ export default function StockDisponible() {
     return base.filter((p) => !cat || String(p.category_id) === cat);
   }, [data.products, q, cat, suggestProducts]);
 
+  const maxStock = useMemo(
+    () => Math.max(1, ...data.products.map((p) => Number(p.stock) || 0)),
+    [data.products]
+  );
+
   return (
     <>
       <PageHeader
@@ -43,7 +48,7 @@ export default function StockDisponible() {
               emptyText="Aucun produit trouvé"
             />
           </div>
-          <Form.Select
+          <Form.Select aria-label="Filtrer par catégorie"
             style={{ maxWidth: 220 }}
             value={cat}
             onChange={(e) => setCat(e.target.value)}
@@ -76,7 +81,24 @@ export default function StockDisponible() {
                   <td className="fw-semibold">{p.name}</td>
                   <td>{getCategoryName(p.category_id)}</td>
                   <td>
-                    {p.stock} {p.unit}
+                    <span className="fw-semibold">
+                      {p.stock} {p.unit}
+                    </span>
+                    <span
+                      className={`frost-gauge mt-1 ${
+                        status === "ok" ? "" : status === "low" ? "is-low" : "is-out"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <span
+                        style={{
+                          width: `${Math.max(
+                            4,
+                            Math.min(100, (p.stock / maxStock) * 100)
+                          )}%`,
+                        }}
+                      />
+                    </span>
                   </td>
                   <td>{formatMoney(p.stock * p.price_retail)}</td>
                   <td>

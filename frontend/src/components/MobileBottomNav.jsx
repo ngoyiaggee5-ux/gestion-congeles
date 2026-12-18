@@ -45,7 +45,7 @@ export default function MobileBottomNav() {
           }
         >
           <span className="mobile-bottom-nav-icon">
-            <i className={`bi ${item.icon}`} />
+            <i aria-hidden="true" className={`bi ${item.icon}`} />
             {item.badge > 0 && (
               <span className="mobile-bottom-nav-badge">{item.badge}</span>
             )}

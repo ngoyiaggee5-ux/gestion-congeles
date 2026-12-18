@@ -28,7 +28,7 @@ export default function ReportPeriodFilter({
                 className={`period-pill${period === opt.id ? " active" : ""}`}
                 onClick={() => onPeriodChange(opt.id)}
               >
-                <i className={`bi ${opt.icon} me-1`} />
+                <i aria-hidden="true" className={`bi ${opt.icon} me-1`} />
                 {opt.label}
               </button>
             ))}
@@ -36,7 +36,7 @@ export default function ReportPeriodFilter({
         </Col>
 
         <Col md={isCustom ? 4 : 6}>
-          <Form.Group>
+          <Form.Group controlId="reportperiodfilter-1">
             <Form.Label>{isCustom ? "Date de début" : "Date de référence"}</Form.Label>
             <Form.Control
               type="date"
@@ -48,7 +48,7 @@ export default function ReportPeriodFilter({
 
         {isCustom && (
           <Col md={4}>
-            <Form.Group>
+            <Form.Group controlId="reportperiodfilter-2">
               <Form.Label>Date de fin</Form.Label>
               <Form.Control
                 type="date"

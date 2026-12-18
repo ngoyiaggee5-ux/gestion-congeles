@@ -11,7 +11,7 @@ export default function AccessDenied() {
   return (
     <div className="access-denied panel text-center">
       <div className="access-denied-icon">
-        <i className="bi bi-shield-lock" />
+        <i aria-hidden="true" className="bi bi-shield-lock" />
       </div>
       <h2>Accès refusé</h2>
       <p className="text-muted mb-4">

@@ -99,7 +99,7 @@ export default function VerifierFacture() {
         {!loading && result?.valid && (
           <div className={`verify-invoice-result ${statusClass}`}>
             <div className="verify-invoice-badge">
-              <i className="bi bi-patch-check-fill me-2" />
+              <i aria-hidden="true" className="bi bi-patch-check-fill me-2" />
               Facture authentique
             </div>
             <dl className="verify-invoice-meta">

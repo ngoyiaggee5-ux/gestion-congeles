@@ -20,7 +20,7 @@ export default function SmartInsights() {
   return (
     <div className="panel mb-4 smart-insights-panel">
       <h3 className="panel-title">
-        <i className="bi bi-lightbulb me-2" />
+        <i aria-hidden="true" className="bi bi-lightbulb me-2" />
         Suggestions intelligentes
       </h3>
       <div className="smart-insights-grid">
@@ -35,7 +35,7 @@ export default function SmartInsights() {
                 title={SEVERITY_LABELS[item.severity] || item.type}
                 aria-hidden
               />
-              <i className={`bi ${item.icon}`} />
+              <i aria-hidden="true" className={`bi ${item.icon}`} />
             </div>
             <div className="smart-insight-body">
               <div className="smart-insight-title">{item.title}</div>
@@ -46,7 +46,7 @@ export default function SmartInsights() {
               {item.to && (
                 <Link to={item.to} className="smart-insight-action">
                   {item.action}
-                  <i className="bi bi-arrow-right-short" />
+                  <i aria-hidden="true" className="bi bi-arrow-right-short" />
                 </Link>
               )}
             </div>

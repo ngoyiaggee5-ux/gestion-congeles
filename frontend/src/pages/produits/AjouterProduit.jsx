@@ -53,7 +53,7 @@ export default function AjouterProduit() {
         <Form onSubmit={onSubmit}>
           <Row className="g-3">
             <Col md={8}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-1">
                 <Form.Label>Nom du produit</Form.Label>
                 <Form.Control
                   name="name"
@@ -64,7 +64,7 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col md={4}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-2">
                 <Form.Label>SKU</Form.Label>
                 <Form.Control
                   name="sku"
@@ -75,7 +75,7 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-3">
                 <Form.Label>Catégorie</Form.Label>
                 <Form.Select
                   name="category_id"
@@ -93,13 +93,13 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-4">
                 <Form.Label>Unité</Form.Label>
                 <Form.Control name="unit" value={form.unit} onChange={onChange} />
               </Form.Group>
             </Col>
             <Col xs={6} md={2}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-5">
                 <Form.Label>Prix détail (CDF)</Form.Label>
                 <Form.Control
                   type="number"
@@ -111,7 +111,7 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col xs={6} md={2}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-6">
                 <Form.Label>Prix gros (CDF)</Form.Label>
                 <Form.Control
                   type="number"
@@ -123,7 +123,7 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col xs={12} md={3}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-7">
                 <Form.Label>Coût d&apos;achat (CDF)</Form.Label>
                 <Form.Control
                   type="number"
@@ -139,7 +139,7 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col xs={6} md={3}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-8">
                 <Form.Label>Stock</Form.Label>
                 <Form.Control
                   type="number"
@@ -151,7 +151,7 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col xs={6} md={2}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-9">
                 <Form.Label>Seuil</Form.Label>
                 <Form.Control
                   type="number"
@@ -163,7 +163,7 @@ export default function AjouterProduit() {
               </Form.Group>
             </Col>
             <Col xs={12}>
-              <Form.Group>
+              <Form.Group controlId="ajouterproduit-10">
                 <Form.Label>Description</Form.Label>
                 <Form.Control
                   as="textarea"

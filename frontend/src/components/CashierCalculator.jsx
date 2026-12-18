@@ -20,7 +20,7 @@ function formatDisplay(value) {
   if (!Number.isFinite(value)) return "Erreur";
   const str = String(value);
   if (str.includes(".")) {
-    const [int, dec] = str.split(".");
+    const [, dec] = str.split(".");
     return dec.length > 6 ? value.toFixed(4) : str;
   }
   return str;
@@ -128,7 +128,7 @@ export default function CashierCalculator({ onApply }) {
   return (
     <div className="cashier-calc">
       <div className="cashier-calc-header">
-        <i className="bi bi-calculator me-2" />
+        <i aria-hidden="true" className="bi bi-calculator me-2" />
         Calculatrice caissier
       </div>
       <div className="cashier-calc-display" aria-live="polite">
@@ -159,7 +159,7 @@ export default function CashierCalculator({ onApply }) {
         className="btn-vf btn-modern w-100 mt-3"
         onClick={applyAmount}
       >
-        <i className="bi bi-arrow-down-circle me-2" />
+        <i aria-hidden="true" className="bi bi-arrow-down-circle me-2" />
         Appliquer au montant reçu
       </Button>
     </div>

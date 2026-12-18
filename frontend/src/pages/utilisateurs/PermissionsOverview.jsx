@@ -20,7 +20,7 @@ export default function PermissionsOverview() {
 
       <div className="panel mb-4">
         <h3 className="panel-title">
-          <i className="bi bi-shield-check me-2" />
+          <i aria-hidden="true" className="bi bi-shield-check me-2" />
           Matrice des droits
         </h3>
         <div className="table-responsive">
@@ -67,7 +67,7 @@ export default function PermissionsOverview() {
               <ul className="role-permissions-list compact">
                 {ROLE_PERMISSIONS[role].map((perm) => (
                   <li key={perm}>
-                    <i className="bi bi-check2 me-1" />
+                    <i aria-hidden="true" className="bi bi-check2 me-1" />
                     {PERMISSION_LABELS[perm]}
                   </li>
                 ))}

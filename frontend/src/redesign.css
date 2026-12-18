@@ -1,0 +1,1431 @@
+/* ==========================================================================
+   MBALA KWA SELEMANI — refonte visuelle « Glacier »
+   Chargé après index.css : ne touche qu'à l'apparence (aucune logique).
+   Coque bleu nuit, contenu blanc glace, cobalt = action, rouge = alerte.
+   ========================================================================== */
+
+/* —— Polices auto-hébergées (variables) —— */
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/sora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/sora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* —— Base —— */
+body {
+  background: var(--vf-bg);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+body::before,
+body::after {
+  display: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+.h1,
+.h2,
+.h3,
+.h4,
+.brand-title {
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--vf-green) 22%, white);
+  color: var(--vf-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vf-green);
+  outline-offset: 2px;
+}
+
+/* —— Coque : rail bleu nuit —— */
+.sidebar {
+  background: var(--vf-sidebar);
+  color: var(--text-on-shell);
+  box-shadow: none;
+  border-right: 1px solid color-mix(in srgb, var(--accent-light) 12%, transparent);
+}
+
+.brand {
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-light) 16%, transparent);
+}
+
+.brand-logo-rounded {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-light) 35%, transparent);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.brand-sub {
+  color: var(--accent-light);
+  opacity: 1;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+.nav-section-btn {
+  color: var(--text-on-shell);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.nav-section-btn:hover,
+.nav-section-btn.active,
+.nav-section-btn[aria-expanded="true"] {
+  background: var(--vf-sidebar-hover);
+  color: #fff;
+}
+
+.nav-section-btn.active {
+  background: var(--vf-green);
+  color: #fff;
+}
+
+.nav-sub a {
+  color: rgba(207, 220, 255, 0.78);
+  border-radius: var(--radius-sm);
+}
+
+.nav-sub a:hover,
+.nav-sub a.active {
+  background: color-mix(in srgb, var(--accent-light) 10%, transparent);
+  color: #fff;
+  padding-left: 1.7rem;
+}
+
+.nav-sub a.active {
+  font-weight: 700;
+}
+
+.nav-sub a::before {
+  background: color-mix(in srgb, var(--accent-light) 40%, transparent);
+}
+
+.nav-sub a.active::before {
+  background: var(--accent-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-light) 22%, transparent);
+}
+
+/* —— Barre du haut : bleu nuit, rectangle net —— */
+.navbar-modern-inner {
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--vf-sidebar) 88%, var(--vf-green));
+  border: 1px solid color-mix(in srgb, var(--accent-light) 18%, transparent);
+  box-shadow: var(--shadow-md);
+}
+
+.navbar-modern-inner::after {
+  display: none;
+}
+
+.navbar-brand-title {
+  color: #fff;
+}
+
+.navbar-modern-link {
+  color: var(--text-on-shell);
+  font-weight: 700;
+}
+
+.navbar-modern-link:hover {
+  color: #fff;
+}
+
+.navbar-modern-link.active .navbar-modern-link-label::after {
+  background: var(--accent-light);
+  box-shadow: none;
+}
+
+.navbar-cta-ghost {
+  border-radius: var(--radius-md);
+  border-color: color-mix(in srgb, var(--accent-light) 45%, transparent);
+  color: var(--text-on-shell);
+}
+
+.navbar-cta-ghost:hover {
+  background: color-mix(in srgb, var(--accent-light) 14%, transparent);
+  color: #fff;
+  border-color: var(--accent-light);
+}
+
+.navbar-cta-ghost em {
+  background: var(--vf-red);
+}
+
+.navbar-user {
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent-light) 8%, transparent);
+  border-color: color-mix(in srgb, var(--accent-light) 18%, transparent);
+}
+
+.navbar-user-avatar,
+.user-avatar {
+  background: var(--vf-green);
+  box-shadow: none;
+}
+
+.navbar-user-name {
+  color: #fff;
+}
+
+.navbar-user-role,
+.navbar-user-session {
+  color: var(--text-on-shell);
+}
+
+.navbar-logout-btn {
+  border-radius: var(--radius-md);
+}
+
+.navbar-menu-btn {
+  color: #fff !important;
+}
+
+/* —— En-tête de page : sobre, sans dégradé —— */
+.page-header {
+  border-bottom: 1px solid var(--vf-line);
+}
+
+.page-header::before {
+  display: none;
+}
+
+.page-header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  letter-spacing: -0.03em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--vf-ink);
+}
+
+.page-header p {
+  color: var(--vf-muted);
+}
+
+.page-header-badge {
+  border-radius: var(--radius-sm);
+  background: var(--vf-green-soft);
+  color: var(--vf-green-dark);
+  letter-spacing: 0.08em;
+}
+
+/* —— Cartes et panneaux : pleins, filet fin —— */
+.panel,
+.liquid-glass,
+.stat-card,
+.bento-tile {
+  background: var(--vf-card);
+  border: 1px solid var(--vf-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card:hover,
+.bento-tile:hover {
+  transform: none;
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--vf-green) 35%, var(--vf-line));
+}
+
+.stat-card::after {
+  display: none;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.stat-label,
+.dashboard-kpi-grid .stat-label {
+  color: var(--vf-muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.82rem;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-hint {
+  color: var(--vf-muted);
+}
+
+.stat-icon,
+.bento-kpi-icon {
+  border-radius: var(--radius-md);
+}
+
+/* Chiffre du jour : carte cobalt, seule lumière forte de l'écran */
+.dashboard-kpi-grid > .bento-tile:first-child {
+  background: var(--vf-green);
+  border-color: var(--vf-green);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(10, 22, 54, 0.1), 0 12px 28px color-mix(in srgb, var(--vf-green) 32%, transparent);
+}
+
+.dashboard-kpi-grid > .bento-tile:first-child .stat-label,
+.dashboard-kpi-grid > .bento-tile:first-child .stat-hint,
+.dashboard-kpi-grid > .bento-tile:first-child .stat-value {
+  color: #fff;
+}
+
+.dashboard-kpi-grid > .bento-tile:first-child .stat-label,
+.dashboard-kpi-grid > .bento-tile:first-child .stat-hint {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.dashboard-kpi-grid > .bento-tile:first-child .bento-kpi-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+/* Grille des chiffres : une rangée, le chiffre du jour en tête et plus large */
+.dashboard-kpi-grid {
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-kpi-grid > .bento-tile {
+  grid-column: auto !important;
+  min-height: 132px;
+}
+
+.dashboard-kpi-grid > .bento-tile:first-child .stat-value {
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+}
+
+.dashboard-kpi-grid .stat-value {
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+}
+
+@media (max-width: 1100px) {
+  .dashboard-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-kpi-grid > .bento-tile:first-child {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .dashboard-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-welcome-title {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* Bandeau d'appel à l'action : aplat cobalt */
+.bento-cta-banner {
+  background: var(--vf-sidebar);
+  border-radius: var(--radius-lg);
+}
+
+.bento-cta-btn {
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+/* —— Boutons : pleins, nets —— */
+.btn {
+  border-radius: var(--radius-md);
+}
+
+.btn-vf,
+.btn-primary:not(.btn-vf) {
+  background: var(--vf-green) !important;
+  border: 1px solid var(--vf-green-dark) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 1px 2px rgba(10, 22, 54, 0.12);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.btn-vf:hover,
+.btn-vf:focus-visible,
+.btn-primary:not(.btn-vf):hover {
+  background: var(--vf-green-dark) !important;
+  transform: none;
+  filter: none;
+  box-shadow: 0 4px 12px var(--vf-glow);
+}
+
+.btn-vf:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-outline-vf,
+.btn-soft,
+.btn-danger-vf,
+.btn-ghost,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-danger {
+  border-radius: var(--radius-md) !important;
+  backdrop-filter: none;
+}
+
+.btn-outline-vf {
+  background: var(--vf-card) !important;
+  --bs-btn-border-color: var(--vf-line);
+}
+
+.btn-outline-vf:hover,
+.btn-outline-vf:focus-visible,
+.btn-soft:hover,
+.btn-soft:focus-visible,
+.btn-danger-vf:hover,
+.btn-danger-vf:focus-visible,
+.btn-outline-success:hover,
+.btn-outline-danger:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-soft {
+  background: var(--vf-green-soft) !important;
+  border: 1px solid color-mix(in srgb, var(--vf-green) 20%, transparent) !important;
+}
+
+/* Les actions destructives restent discrètes jusqu'au survol */
+.btn-outline-danger,
+.btn-danger-vf {
+  background: transparent !important;
+  --bs-btn-border-color: color-mix(in srgb, var(--vf-red) 40%, transparent);
+}
+
+.btn-outline-danger:hover,
+.btn-danger-vf:hover {
+  background: var(--vf-red) !important;
+  color: #fff !important;
+}
+
+/* —— Formulaires —— */
+.form-control,
+.form-select {
+  border-radius: var(--radius-md);
+  border-color: var(--vf-line);
+  background-color: var(--vf-card);
+  color: var(--vf-ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--vf-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vf-green) 18%, transparent);
+}
+
+.form-label {
+  font-size: 0.84rem;
+  color: var(--vf-muted);
+  font-weight: 600;
+}
+
+/* —— Tableaux —— */
+.table {
+  --bs-table-hover-bg: var(--vf-green-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--vf-muted);
+  border-bottom: 2px solid var(--vf-line);
+  background: transparent;
+}
+
+.table td {
+  border-color: color-mix(in srgb, var(--vf-line) 70%, white);
+}
+
+/* —— Alertes : états fixes, plus de clignotement —— */
+.badge-low,
+.badge-out,
+.stock-alert-banner,
+.stock-alert-blink,
+.product-tile-alert,
+.product-card-stock-alert,
+.bento-alert-list li,
+.stat-card-amber .stat-value {
+  animation: none !important;
+}
+
+.badge-stock {
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.badge-ok {
+  background: color-mix(in srgb, var(--vf-green) 12%, white);
+  color: var(--vf-green-dark);
+}
+
+.badge-low {
+  background: #fff3e0;
+  color: #b45309;
+}
+
+.badge-out {
+  background: #fdeaea;
+  color: #b42318;
+}
+
+.stock-alert-banner,
+.stock-alert-blink {
+  background: #fff3e0;
+  border-left: 0;
+  border-bottom: 1px solid #f2c27c;
+  color: #8a4b08;
+}
+
+.product-card-stock-alert,
+.product-tile-alert {
+  box-shadow: 0 0 0 2px #f2a65a;
+}
+
+.alert {
+  border-radius: var(--radius-md);
+}
+
+.alert-success {
+  background: color-mix(in srgb, var(--vf-green) 10%, white);
+  color: var(--vf-green-dark);
+}
+
+.alert-danger {
+  background: #fdeaea;
+  color: #b42318;
+}
+
+/* —— Produits, panier, rôles —— */
+.product-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-card:hover {
+  transform: none;
+  border-color: var(--vf-green) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.product-card .product-price {
+  color: var(--vf-green-dark);
+  font-weight: 700;
+}
+
+.role-pill {
+  border-radius: var(--radius-sm);
+  background: var(--vf-green-soft);
+  color: var(--vf-green-dark);
+}
+
+.cart-pill {
+  border-radius: var(--radius-md);
+  border-color: var(--vf-line);
+  background: var(--vf-card);
+  color: var(--vf-green-dark);
+}
+
+.cart-pill:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.cart-dock,
+.cart-dock-inner {
+  box-shadow: var(--shadow-lg);
+}
+
+/* —— Navigation mobile —— */
+.mobile-bottom-nav {
+  background: var(--vf-sidebar);
+  border-top: 1px solid color-mix(in srgb, var(--accent-light) 18%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* —— Notifications —— */
+.toast-item {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: none;
+}
+
+/* —— Connexion : nuit bleue, carte pleine —— */
+.login-page {
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 8%, color-mix(in srgb, var(--vf-green) 35%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 92% 100%, color-mix(in srgb, var(--vf-ice) 20%, transparent), transparent 60%),
+    var(--vf-sidebar);
+  animation: none;
+}
+
+.login-particles {
+  display: none;
+}
+
+.login-shell,
+.login-shell--glass {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  border-radius: var(--radius-xl);
+}
+
+.login-shell--glass:hover {
+  transform: none;
+}
+
+.login-card {
+  background: #fff;
+  border: 1px solid #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border-radius: var(--radius-xl);
+}
+
+.login-card::before {
+  display: none;
+}
+
+.login-form-title {
+  font-weight: 700;
+}
+
+.login-field .form-control,
+.login-field-inner .form-control {
+  border: 1px solid var(--vf-line);
+  border-radius: var(--radius-md);
+  background: #f6f9fe;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+
+.login-field .form-control:focus,
+.login-field-inner .form-control:focus {
+  background: #fff;
+  border-color: var(--vf-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vf-green) 18%, transparent);
+}
+
+.login-field-line {
+  display: none;
+}
+
+.login-field-inner .password-input-group .form-control {
+  padding-right: 2.75rem;
+}
+
+.login-submit-btn:not(:disabled):hover {
+  transform: none;
+  box-shadow: 0 4px 12px var(--vf-glow);
+  filter: none;
+}
+
+.login-submit-btn:not(:disabled):active {
+  transform: none;
+  animation: none;
+}
+
+.login-secure-badge {
+  border-radius: var(--radius-sm);
+  background: var(--vf-green-soft);
+  color: var(--vf-green-dark);
+}
+
+/* —— Jauge de stock « ligne de givre » —— */
+.frost-gauge {
+  display: block;
+  width: 100%;
+  min-width: 96px;
+  max-width: 220px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--vf-green-soft);
+  overflow: hidden;
+}
+
+.frost-gauge > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--vf-green);
+}
+
+.frost-gauge.is-low > span {
+  background: var(--vf-amber);
+}
+
+.frost-gauge.is-out > span {
+  background: var(--vf-red);
+}
+
+/* —— Thème sombre : nuit glacée (palette Glacier) —— */
+[data-theme="dark"][data-palette="forest"] {
+  --vf-green: #5b8bff;
+  --vf-green-dark: #9db9ff;
+  --vf-green-soft: #11224f;
+  --vf-ice: #67c8f5;
+  --vf-ice-soft: #0f2a44;
+  --vf-red: #ff6b64;
+  --vf-ink: #eaf1ff;
+  --vf-muted: #9fb2d8;
+  --vf-line: #223767;
+  --vf-bg: #050d24;
+  --vf-sidebar: #040a1c;
+  --vf-sidebar-hover: #0c1a45;
+  --vf-card: #0c1838;
+  --glass: #0c1838;
+  --glass-bg: #0c1838;
+  --glass-border: #223767;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .navbar-modern-inner {
+  background: #0a1740;
+}
+
+[data-theme="dark"] .dashboard-kpi-grid > .bento-tile:first-child {
+  background: var(--vf-green-dark);
+  border-color: var(--vf-green-dark);
+}
+
+/* —— Mouvement réduit —— */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* —— Navigation basse mobile : contraste lisible sur bleu nuit —— */
+.mobile-bottom-nav-item {
+  color: var(--text-on-shell);
+}
+
+.mobile-bottom-nav-item.active {
+  color: #fff;
+}
+
+.mobile-bottom-nav-badge {
+  background: var(--vf-red);
+  color: #fff;
+}
+
+/* Popup de bienvenue : pas de liseré décoratif */
+.welcome-modal .modal-content::before {
+  display: none;
+}
+
+/* ==========================================================================
+   LIQUID GLASS — surfaces translucides, reflet spéculaire, fond profond
+   (apparence uniquement ; repli plein si backdrop-filter indisponible)
+   ========================================================================== */
+:root {
+  --accent-light: color-mix(in srgb, var(--vf-ice) 55%, white);
+  --text-on-shell: color-mix(in srgb, white 82%, var(--vf-sidebar));
+  --lg-fill: rgba(255, 255, 255, 0.58);
+  --lg-fill-strong: rgba(255, 255, 255, 0.74);
+  --lg-edge: rgba(255, 255, 255, 0.85);
+  --lg-blur: blur(22px) saturate(170%);
+  --lg-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.25), inset 1px 0 0 rgba(255, 255, 255, 0.4);
+  --lg-drop: 0 8px 32px rgba(10, 22, 54, 0.14), 0 1px 3px rgba(10, 22, 54, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(900px 600px at 8% 0%, color-mix(in srgb, var(--vf-green) 34%, transparent), transparent 62%),
+    radial-gradient(800px 560px at 96% 18%, color-mix(in srgb, var(--vf-ice) 30%, transparent), transparent 60%),
+    radial-gradient(900px 700px at 55% 105%, color-mix(in srgb, var(--vf-green-dark) 20%, transparent), transparent 62%),
+    color-mix(in srgb, var(--vf-green) 14%, #f4f7fd);
+  background-attachment: fixed;
+}
+
+.panel,
+.liquid-glass,
+.stat-card,
+.bento-tile,
+.product-card,
+.cart-pill,
+.login-card {
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-edge);
+  box-shadow: var(--lg-shine), var(--lg-drop);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+
+.panel:hover,
+.stat-card:hover,
+.bento-tile:hover {
+  box-shadow: var(--lg-shine), 0 14px 40px rgba(10, 22, 54, 0.18);
+  border-color: #fff;
+}
+
+.page-header {
+  border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Carte du jour : verre cobalt */
+.dashboard-kpi-grid > .bento-tile:first-child {
+  background: linear-gradient(145deg, color-mix(in srgb, color-mix(in srgb, var(--vf-green) 85%, white) 92%, transparent), color-mix(in srgb, var(--vf-green-dark) 88%, transparent));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -10px 24px color-mix(in srgb, var(--vf-sidebar) 25%, transparent), 0 16px 36px color-mix(in srgb, var(--vf-green) 35%, transparent);
+}
+
+/* Barre du haut et rail : verre sombre */
+.navbar-modern-inner {
+  background: color-mix(in srgb, color-mix(in srgb, var(--vf-sidebar) 85%, var(--vf-green)) 72%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 32px color-mix(in srgb, var(--vf-sidebar) 30%, transparent);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vf-sidebar) 94%, transparent), color-mix(in srgb, color-mix(in srgb, var(--vf-sidebar) 85%, var(--vf-green)) 92%, transparent));
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.mobile-bottom-nav {
+  background: color-mix(in srgb, var(--vf-sidebar) 78%, transparent);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+
+/* Champs, tableaux, boutons secondaires */
+.form-control,
+.form-select {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(10, 22, 54, 0.06);
+}
+
+.btn-outline-vf {
+  background: rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-vf,
+.btn-primary:not(.btn-vf) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vf-green) 80%, white), var(--vf-green)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px color-mix(in srgb, var(--vf-green) 35%, transparent);
+}
+
+.table thead th {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.table > :not(caption) > * > * {
+  background-color: transparent;
+}
+
+/* Connexion : fond plus profond, carte de verre */
+.login-card {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.login-form-title,
+.login-field .form-label,
+.login-field-inner .form-label {
+  color: #fff;
+}
+
+.login-form-sub,
+.login-card .text-muted,
+.login-card small {
+  color: rgba(226, 236, 255, 0.85) !important;
+}
+
+.login-field .form-control,
+.login-field-inner .form-control {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.login-secure-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Thème sombre : verre fumé */
+[data-theme="dark"][data-palette="forest"] {
+  --lg-fill: color-mix(in srgb, color-mix(in srgb, var(--vf-sidebar) 80%, var(--vf-green)) 55%, transparent);
+  --lg-fill-strong: color-mix(in srgb, color-mix(in srgb, var(--vf-sidebar) 80%, var(--vf-green)) 75%, transparent);
+  --lg-edge: color-mix(in srgb, var(--accent-light) 28%, transparent);
+  --lg-shine: inset 0 1px 0 color-mix(in srgb, var(--accent-light) 30%, transparent), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --lg-drop: 0 10px 36px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 600px at 8% 0%, color-mix(in srgb, var(--vf-green) 35%, transparent), transparent 62%),
+    radial-gradient(800px 560px at 96% 20%, color-mix(in srgb, var(--vf-ice) 18%, transparent), transparent 60%),
+    #050d24;
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: rgba(10, 24, 64, 0.6);
+  border-color: color-mix(in srgb, var(--accent-light) 25%, transparent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel, .liquid-glass, .stat-card, .bento-tile, .product-card, .cart-pill { background: #fff; }
+  .login-card { background: color-mix(in srgb, var(--vf-sidebar) 88%, var(--vf-green)); }
+}
+
+/* Réduction de transparence demandée par le système */
+@media (prefers-reduced-transparency: reduce) {
+  .panel, .liquid-glass, .stat-card, .bento-tile, .product-card, .cart-pill { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+.bento-cta-banner {
+  background: linear-gradient(145deg, color-mix(in srgb, color-mix(in srgb, var(--vf-sidebar) 80%, var(--vf-green)) 92%, transparent), color-mix(in srgb, var(--vf-green-dark) 88%, transparent));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.bento-cta-banner .bento-cta-title,
+.bento-cta-banner .bento-cta-kicker { color: #fff; }
+
+/* Connexion : le texte saisi doit toujours contraster avec le champ */
+.login-card input.form-control,
+.login-card .form-control,
+.login-card .password-input-group .form-control {
+  color: #0a1636 !important;
+  -webkit-text-fill-color: #0a1636 !important;
+  caret-color: var(--vf-green);
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.login-card .form-control::placeholder {
+  color: #6b7ba0 !important;
+  -webkit-text-fill-color: #6b7ba0 !important;
+  opacity: 1;
+}
+
+.login-card .form-control:-webkit-autofill,
+.login-card .form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0a1636 !important;
+  -webkit-box-shadow: 0 0 0 40px #fff inset !important;
+}
+
+.login-card .password-toggle,
+.login-card .password-input-group button {
+  color: #55668a;
+}
+
+/* —— À propos : carte d'identité bleu nuit + crédit BisoTech —— */
+.about-intro-panel {
+  background: linear-gradient(160deg, color-mix(in srgb, color-mix(in srgb, var(--vf-sidebar) 80%, var(--vf-green)) 95%, transparent), color-mix(in srgb, var(--vf-green-dark) 90%, transparent));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 18px 44px color-mix(in srgb, var(--vf-green) 30%, transparent);
+}
+
+.about-intro-panel .about-app-name {
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.about-intro-panel .about-app-tagline,
+.about-intro-panel .about-version {
+  color: var(--text-on-shell) !important;
+}
+
+.about-intro-panel .brand-logo-rounded,
+.about-intro-panel img.logo,
+.about-brand img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.about-credit {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: var(--text-on-shell);
+}
+
+.about-credit strong {
+  color: #fff;
+}
+
+.about-credit-logo {
+  display: block;
+  margin-top: 0.5rem;
+  border-radius: var(--radius-md);
+}
+
+.about-section .panel-title i {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background: var(--vf-green-soft);
+  color: var(--vf-green);
+}
+
+.about-section .about-text {
+  line-height: 1.7;
+  color: var(--vf-ink);
+}
+
+.login-card .password-input-group .form-control {
+  border-radius: var(--radius-md) !important;
+}
+
+.login-card p,
+.login-card .login-hint,
+.login-card .login-footer-note {
+  color: rgba(226, 236, 255, 0.9);
+}
+
+.login-secure-badge i {
+  color: #fff;
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.85;
+}
+
+/* Thèmes sombres : la carte du jour reste sombre quelle que soit la palette */
+[data-theme="dark"] .dashboard-kpi-grid > .bento-tile:first-child,
+[data-theme="dark"] .about-intro-panel,
+[data-theme="dark"] .bento-cta-banner {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--vf-green) 38%, var(--vf-sidebar)), color-mix(in srgb, var(--vf-green) 22%, var(--vf-sidebar)));
+  border-color: color-mix(in srgb, var(--vf-green) 45%, transparent);
+  color: #fff;
+}
+[data-theme="dark"] .dashboard-kpi-grid > .bento-tile:first-child .stat-value,
+[data-theme="dark"] .dashboard-kpi-grid > .bento-tile:first-child .stat-label,
+[data-theme="dark"] .dashboard-kpi-grid > .bento-tile:first-child .stat-hint { color: #fff; }
+
+/* —— Crédit BisoTech (À propos) : bloc sobre, logo sur pastille —— */
+.about-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.about-credit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.about-credit-label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.about-credit-text strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.about-credit-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.about-credit-badge {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25), 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.about-credit-badge .about-credit-logo {
+  width: 58px;
+  max-width: none;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* —— Facture : mention « Conçu par BisoTech » dans le coin bas droit —— */
+.invoice-ticket-credit {
+  margin: 0.75rem 0 0;
+  text-align: right;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--vf-muted);
+}
+
+@media print {
+  #invoice-print .invoice-ticket-credit {
+    color: #000 !important;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 6px;
+  }
+}
+
+.invoice-ticket-credit {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--vf-ink);
+  opacity: 0.75;
+}
+
+/* —— Accessibilité et tactile —— */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 3000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--vf-green);
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: none;
+  color: #fff;
+}
+
+a,
+button,
+.btn,
+[role="button"],
+.form-select,
+.form-control {
+  touch-action: manipulation;
+}
+
+.modal,
+.sidebar,
+.smart-suggest-panel {
+  overscroll-behavior: contain;
+}
+
+.page-header h1,
+.dashboard-welcome-title,
+.about-app-name {
+  text-wrap: balance;
+}
+
+.table td,
+.table th,
+.stat-value,
+.cart-dock-total {
+  font-variant-numeric: tabular-nums;
+}
+
+#contenu:focus {
+  outline: none;
+}
+
+/* —— À propos : crédit en bandeau de pied de page —— */
+.about-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-edge);
+  box-shadow: var(--lg-shine), var(--lg-drop);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+
+.about-footer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.about-footer-label {
+  font-size: 0.8rem;
+  color: var(--vf-muted);
+}
+
+.about-footer-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vf-ink);
+}
+
+.about-footer-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vf-muted);
+}
+
+.about-footer-logo {
+  flex-shrink: 0;
+  height: 64px;
+  width: auto;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(10, 22, 54, 0.15);
+}
+
+@media (max-width: 575px) {
+  .about-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Thèmes sombres (toutes palettes) : verre fumé basé sur la couleur de carte */
+[data-theme="dark"] {
+  --lg-fill: color-mix(in srgb, var(--vf-card) 72%, transparent);
+  --lg-fill-strong: color-mix(in srgb, var(--vf-card) 88%, transparent);
+  --lg-edge: color-mix(in srgb, var(--vf-green) 28%, transparent);
+  --lg-shine: inset 0 1px 0 color-mix(in srgb, var(--vf-green) 30%, transparent), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --lg-drop: 0 10px 36px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .about-footer-logo {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   FORMES — tokens (primitif → sémantique → composant)
+   Plus de carrés : cercles pour les icônes, pilules pour les contrôles,
+   grands arrondis pour les surfaces de verre.
+   ========================================================================== */
+:root {
+  /* primitifs */
+  --shape-xs: 10px;
+  --shape-md: 18px;
+  --shape-xl: 28px;
+  --shape-full: 999px;
+  --shape-round: 50%;
+  /* sémantiques */
+  --shape-surface: var(--shape-xl);
+  --shape-control: var(--shape-full);
+  --shape-icon: var(--shape-round);
+  --shape-chip: var(--shape-full);
+  /* les composants existants lisent ces rayons */
+  --radius-sm: var(--shape-xs);
+  --radius-md: var(--shape-md);
+  --radius-lg: var(--shape-surface);
+  --radius-xl: 32px;
+}
+
+/* Surfaces */
+.panel,
+.liquid-glass,
+.stat-card,
+.bento-tile,
+.product-card,
+.about-footer,
+.navbar-modern-inner,
+.login-card,
+.login-shell,
+.modal-content,
+.vf-modal .modal-content,
+.alert {
+  border-radius: var(--shape-surface) !important;
+}
+
+/* Contrôles : pilules */
+.btn,
+.btn-vf,
+.btn-outline-vf,
+.btn-soft,
+.btn-ghost,
+.btn-danger-vf,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-danger,
+.btn-primary:not(.btn-vf),
+.navbar-logout-btn,
+.navbar-cta-ghost,
+.cart-pill,
+.bento-cta-btn,
+.theme-choice,
+.period-pill,
+.quick-suggest-chip,
+.role-pill,
+.page-header-badge,
+.login-secure-badge,
+.badge-stock {
+  border-radius: var(--shape-control) !important;
+}
+
+.form-control:not(textarea),
+.form-select,
+.login-field .form-control,
+.login-field-inner .form-control,
+.login-card .form-control,
+.login-card .password-input-group .form-control,
+.smart-suggest-input {
+  border-radius: var(--shape-control) !important;
+  padding-left: 1.1rem;
+}
+
+textarea.form-control {
+  border-radius: var(--shape-md) !important;
+}
+
+/* Icônes : cercles, plus de tuiles carrées */
+.bento-kpi-icon,
+.stat-icon,
+.panel-title i,
+.about-section .panel-title i,
+.login-highlights i,
+.welcome-modal-icon,
+.navbar-menu-btn,
+.mobile-bottom-nav-icon,
+.sidebar-collapse-btn,
+.password-toggle-btn,
+.toast-close {
+  border-radius: var(--shape-icon) !important;
+}
+
+.navbar-user,
+.navbar-user-avatar,
+.user-avatar {
+  border-radius: var(--shape-full) !important;
+}
+
+/* Cartes imbriquées : plus de boîte dans la boîte */
+.about-intro-panel .about-brand,
+.about-footer .about-footer-text {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Logo BisoTech : sans carré, halo doux qui se fond dans le verre */
+.about-footer-logo,
+.about-credit-logo {
+  height: 84px;
+  width: auto;
+  padding: 0.9rem 1.6rem;
+  border-radius: 0 !important;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.96) 62%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: none !important;
+  object-fit: contain;
+}
+
+/* Tableaux et menus : angles adoucis */
+.table-responsive,
+.dropdown-menu,
+.smart-suggest-panel,
+.toast-item {
+  border-radius: var(--shape-md);
+}
+
+.nav-section-btn,
+.nav-sub a {
+  border-radius: var(--shape-full) !important;
+}
